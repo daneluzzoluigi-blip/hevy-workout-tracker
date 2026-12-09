@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
 
   <!-- Stili CSS -->
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
   <div id="app">
@@ -324,8 +324,9 @@
             <div>
               <label class="form-label" for="edit-routine-program">Programma / Blocco</label>
               <select id="edit-routine-program" class="form-select" style="font-size: 0.85rem;">
-                <option value="prog_pdf_s1_s4">Programma PDF (Sett 1–4)</option>
-                <option value="prog_block2_s5_s8">Blocco Precedente (Sett 5–8)</option>
+                <option value="prog_pdf_s1_s4">Blocco 1 (Sett 1–4)</option>
+                <option value="prog_block2_s5_s8">Blocco 2 (Sett 5–8)</option>
+                <option value="prog_block3_s9_s12">Blocco 3 (Sett 9–12)</option>
                 <option value="custom">Scheda Personale</option>
               </select>
             </div>
@@ -341,6 +342,10 @@
                 <option value="6">Sett 6</option>
                 <option value="7">Sett 7</option>
                 <option value="8">Sett 8</option>
+                <option value="9">Sett 9</option>
+                <option value="10">Sett 10</option>
+                <option value="11">Sett 11</option>
+                <option value="12">Sett 12</option>
               </select>
             </div>
           </div>
@@ -642,14 +647,14 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <!-- Moduli Applicazione -->
-  <script src="js/data.js?v=18"></script>
-  <script src="js/anatomy.js?v=18"></script>
-  <script src="js/store.js?v=18"></script>
-  <script src="js/cloud.js?v=18"></script>
-  <script src="js/timer.js?v=18"></script>
-  <script src="js/charts.js?v=18"></script>
-  <script src="js/report.js?v=18"></script>
-  <script src="js/app.js?v=18"></script>
+  <script src="js/data.js?v=19"></script>
+  <script src="js/anatomy.js?v=19"></script>
+  <script src="js/store.js?v=19"></script>
+  <script src="js/cloud.js?v=19"></script>
+  <script src="js/timer.js?v=19"></script>
+  <script src="js/charts.js?v=19"></script>
+  <script src="js/report.js?v=19"></script>
+  <script src="js/app.js?v=19"></script>
 
   <!-- Registrazione Service Worker PWA con aggiornamento automatico -->
   <script>
@@ -663,9 +668,9 @@
 
         let refreshing = false;
         navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (!refreshing && !sessionStorage.getItem("sw_reloaded_v18")) {
+          if (!refreshing && !sessionStorage.getItem("sw_reloaded_v19")) {
             refreshing = true;
-            sessionStorage.setItem("sw_reloaded_v18", "1");
+            sessionStorage.setItem("sw_reloaded_v19", "1");
             window.location.reload();
           }
         });
