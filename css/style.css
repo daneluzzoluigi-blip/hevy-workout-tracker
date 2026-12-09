@@ -1149,8 +1149,8 @@ input, textarea {
 
 .program-tabs-wrap {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -1164,9 +1164,9 @@ input, textarea {
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  padding: 8px 6px;
+  padding: 7px 3px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
