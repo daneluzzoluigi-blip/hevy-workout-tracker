@@ -170,6 +170,8 @@ const App = {
       if (![1, 2, 3, 4, "all"].includes(this.selectedWeek)) this.selectedWeek = 1;
     } else if (programId === "prog_block2_s5_s8") {
       if (![5, 6, 7, 8, "all"].includes(this.selectedWeek)) this.selectedWeek = 5;
+    } else if (programId === "prog_block3_s9_s12") {
+      if (![9, 10, 11, 12, "all"].includes(this.selectedWeek)) this.selectedWeek = 9;
     } else {
       this.selectedWeek = "all";
     }
@@ -200,29 +202,36 @@ const App = {
     if (progBar) {
       const b1Count = allRoutines.filter(r => r.programId === "prog_pdf_s1_s4").length;
       const b2Count = allRoutines.filter(r => r.programId === "prog_block2_s5_s8").length;
+      const b3Count = allRoutines.filter(r => r.programId === "prog_block3_s9_s12").length;
       const totalCount = allRoutines.length;
 
       progBar.innerHTML = `
         <button type="button" class="program-tab-btn ${this.selectedProgramId === 'prog_pdf_s1_s4' ? 'active' : ''}" onclick="App.selectProgram('prog_pdf_s1_s4')">
           <span>Sett 1–4</span>
-          <span class="prog-sub">PDF • ${b1Count} schede</span>
+          <span class="prog-sub">${b1Count} schede</span>
         </button>
         <button type="button" class="program-tab-btn ${this.selectedProgramId === 'prog_block2_s5_s8' ? 'active' : ''}" onclick="App.selectProgram('prog_block2_s5_s8')">
           <span>Sett 5–8</span>
-          <span class="prog-sub">Log • ${b2Count} schede</span>
+          <span class="prog-sub">${b2Count} schede</span>
+        </button>
+        <button type="button" class="program-tab-btn ${this.selectedProgramId === 'prog_block3_s9_s12' ? 'active' : ''}" onclick="App.selectProgram('prog_block3_s9_s12')">
+          <span>Sett 9–12</span>
+          <span class="prog-sub">Nuovo • ${b3Count}</span>
         </button>
         <button type="button" class="program-tab-btn ${this.selectedProgramId === 'all' ? 'active' : ''}" onclick="App.selectProgram('all')">
           <span>Tutte</span>
-          <span class="prog-sub">${totalCount} schede</span>
+          <span class="prog-sub">${totalCount}</span>
         </button>
       `;
     }
 
     if (subtitleEl) {
       if (this.selectedProgramId === "prog_pdf_s1_s4") {
-        subtitleEl.textContent = "Programma PDF • Ramping, Accumulo & Tecniche Speciali";
+        subtitleEl.textContent = "Blocco 1 • Ramping, Accumulo & Tecniche Speciali";
       } else if (this.selectedProgramId === "prog_block2_s5_s8") {
-        subtitleEl.textContent = "Blocco Precedente • Carichi, Log reali & Note";
+        subtitleEl.textContent = "Blocco 2 • Intensificazione, Carichi & Log Reali";
+      } else if (this.selectedProgramId === "prog_block3_s9_s12") {
+        subtitleEl.textContent = "Blocco 3 (Sett 9–12) • Giorno 1 attivo (Stacco Sumo / Schiena / Bicipiti)";
       } else {
         subtitleEl.textContent = "Tutte le settimane e schede personalizzate";
       }
@@ -234,6 +243,8 @@ const App = {
         weeksToShow = [1, 2, 3, 4];
       } else if (this.selectedProgramId === "prog_block2_s5_s8") {
         weeksToShow = [5, 6, 7, 8];
+      } else if (this.selectedProgramId === "prog_block3_s9_s12") {
+        weeksToShow = [9, 10, 11, 12];
       } else {
         const weekSet = new Set();
         allRoutines.forEach(r => { if (r.week) weekSet.add(Number(r.week)); });
@@ -1658,6 +1669,7 @@ const App = {
     if (filterEl) {
       const filters = [
         { val: "all", label: `Tutte (${allHistory.length})` },
+        { val: "9-12", label: "Sett 9–12" },
         { val: "8", label: "Sett 8" },
         { val: "7", label: "Sett 7" },
         { val: "6", label: "Sett 6" },
@@ -1673,6 +1685,7 @@ const App = {
 
     const history = allHistory.filter(item => {
       if (this.historyWeekFilter === "all") return true;
+      if (this.historyWeekFilter === "9-12") return item.week >= 9 && item.week <= 12;
       if (this.historyWeekFilter === "1-4") return item.week >= 1 && item.week <= 4;
       return String(item.week) === this.historyWeekFilter;
     });
@@ -2232,7 +2245,7 @@ const App = {
     const btnReset = document.getElementById("btn-reset-sample-data");
     if (btnReset) {
       btnReset.addEventListener("click", () => {
-        if (confirm("Vuoi ripristinare il programma completo (Sett 1–4 + Sett 5–8 + Storico reale precaricato)?")) {
+        if (confirm("Vuoi ripristinare il programma completo (Sett 1–4 + Sett 5–8 + Sett 9–12 + Storico reale precaricato)?")) {
           Store.resetToDefaults();
           this.selectedProgramId = "prog_pdf_s1_s4";
           this.selectedWeek = 1;

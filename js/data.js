@@ -6,22 +6,29 @@
  *  - Storico reale precaricato con tutte le sessioni e note registrate
  */
 
-const DATA_SCHEMA_VERSION = "2026-11-weekly-v1";
+const DATA_SCHEMA_VERSION = "2026-12-block3-d1-v1";
 
 const DEFAULT_PROGRAMS = [
   {
     id: "prog_pdf_s1_s4",
     name: "Programma PDF (Sett 1–4)",
-    shortName: "Sett 1–4 (Nuovo)",
+    shortName: "Sett 1–4",
     subtitle: "4 giorni/sett • Ramping, Accumulo & Tecniche Speciali",
     weeks: [1, 2, 3, 4]
   },
   {
     id: "prog_block2_s5_s8",
     name: "Blocco Precedente (Sett 5–8)",
-    shortName: "Sett 5–8 (Log)",
+    shortName: "Sett 5–8",
     subtitle: "4 giorni/sett • Intensificazione + Carichi & Log Reali",
     weeks: [5, 6, 7, 8]
+  },
+  {
+    id: "prog_block3_s9_s12",
+    name: "Blocco 3 (Sett 9–12)",
+    shortName: "Sett 9–12 (Nuovo)",
+    subtitle: "Giorno 1 attivo • Peaking Stacco Sumo, Schiena & Bicipiti",
+    weeks: [9, 10, 11, 12]
   }
 ];
 
@@ -51,6 +58,7 @@ const DEFAULT_EXERCISES = [
   { id: "rematore-ez", name: "Rematore Bilanciere EZ Presa Larga Supinata", nameIt: "Rematore EZ Presa Larga Supinata", nameEn: "Wide Supinated EZ-Bar Row", category: "Dorso", muscleGroup: "Schiena", defaultRest: 100 },
   { id: "low-row", name: "Low Row", nameIt: "Low Row", nameEn: "Low Row Machine", category: "Dorso", muscleGroup: "Schiena", defaultRest: 90 },
   { id: "pulldown-vulken", name: "Pulldown con Vulken", nameIt: "Pulldown con Vulken", nameEn: "Vulken Cable Pulldown", category: "Dorso", muscleGroup: "Schiena", defaultRest: 90 },
+  { id: "lat-machine-ramping", name: "Lat Machine – Ramping", nameIt: "Lat Machine Ramping", nameEn: "Lat Pulldown Ramping", category: "Dorso", muscleGroup: "Schiena", defaultRest: 120 },
   { id: "lat-machine-supinata", name: "Lat Machine – Presa Supinata", nameIt: "Lat Machine Presa Supinata", nameEn: "Supinated Lat Pulldown", category: "Dorso", muscleGroup: "Schiena", defaultRest: 120 },
   { id: "lat-machine", name: "Lat Machine Presa Larga (Wide Grip Lat Pulldown)", nameIt: "Lat Machine Presa Larga", nameEn: "Wide Grip Lat Pulldown", category: "Dorso", muscleGroup: "Schiena", defaultRest: 75 },
   { id: "lat-machine-neutra", name: "Lat Machine Presa Neutra (Close Grip Lat Pulldown)", nameIt: "Lat Machine Presa Neutra", nameEn: "Close Grip Lat Pulldown", category: "Dorso", muscleGroup: "Schiena", defaultRest: 60 },
@@ -1013,9 +1021,157 @@ function buildBlock2Routines() {
   return routines;
 }
 
+/**
+ * BLOCCO 3 (Settimane 9–12) — Michele Boselli (Giorno 1: Stacco Sumo / Schiena / Bicipiti)
+ */
+function buildBlock3Routines() {
+  const updatedAt = "2026-12-09T18:00:00.000Z";
+  const routines = [];
+
+  const weeks = [9, 10, 11, 12];
+  weeks.forEach(w => {
+    const idx = w - 9; // 0..3
+
+    // 1. Stacco Sumo
+    let sumoSets, sumoNotes, sumoRest, sumoDesc;
+    if (w === 9) {
+      sumoSets = [
+        { weight: 150, reps: 3, tag: "Top Set" },
+        { weight: 135, reps: 4, tag: "Back-off" },
+        { weight: 135, reps: 4, tag: "Back-off" }
+      ];
+      sumoRest = 180;
+      sumoDesc = "1×3 150 kg + 2×4 135 kg";
+      sumoNotes = `Sett 9: 1×3 — 150 kg + 2×4 — 135 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione fatto bene.`;
+    } else if (w === 10) {
+      sumoSets = [
+        { weight: 160, reps: 2, tag: "Top Set" },
+        { weight: 145, reps: 3, tag: "Back-off" },
+        { weight: 145, reps: 3, tag: "Back-off" }
+      ];
+      sumoRest = 180;
+      sumoDesc = "1×2 160 kg + 2×3 145 kg";
+      sumoNotes = `Sett 10: 1×2 — 160 kg + 2×3 — 145 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione fatto bene.`;
+    } else if (w === 11) {
+      sumoSets = [
+        { weight: 170, reps: 1, tag: "Top Set" },
+        { weight: 152.5, reps: 2, tag: "Back-off" }
+      ];
+      sumoRest = 180;
+      sumoDesc = "1×1 170 kg + 1×2 152.5 kg";
+      sumoNotes = `Sett 11: 1×1 — 170 kg + 1×2 — 152,5 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione fatto bene.`;
+    } else {
+      sumoSets = [
+        { weight: 60, reps: 5, tag: "Warmup" },
+        { weight: 100, reps: 3, tag: "Warmup" },
+        { weight: 130, reps: 2, tag: "Avvicin." },
+        { weight: 150, reps: 1, tag: "Singola" },
+        { weight: 165, reps: 1, tag: "Singola" },
+        { weight: 175, reps: 1, tag: "Singola" },
+        { weight: 180, reps: 1, tag: "TEST 180/185" }
+      ];
+      sumoRest = 240;
+      sumoDesc = "TEST MASSIMALE (fino a 180/185 kg)";
+      sumoNotes = `Sett 12: TEST MASSIMALE — 60×5 → 100×3 → 130×2 → 150×1 → 165×1 → 175×1 → 180/185×1.\nRest 240–300" nelle alzate più pesanti. Ultimo tentativo subordinato alla prestazione precedente.\nPretensionamento lungo prima di ogni ripetizione fatto bene.`;
+    }
+
+    // 3. Low Row
+    const lowRowReps = [8, 7, 6, 5][idx];
+    const lowRowKg = [70, 72.5, 75, 77.5][idx];
+
+    // 4. Lat Machine – Ramping
+    const latRamp = [7, 6, 5, 4][idx];
+    const latBack1 = [9, 8, 7, 6][idx];
+    const latBack2 = [11, 10, 9, 8][idx];
+
+    // 5. Strict Curl Cheating (kg/lato)
+    const scReps = [6, 5, 4, 3][idx];
+    const scKg = [20, 21.25, 22.5, 23.75][idx];
+
+    // 6. Curl Manubri su Panca Inclinata
+    const incReps = [12, 11, 10, 9][idx];
+    const incKg = [12.5, 12.5, 15, 15][idx];
+
+    routines.push({
+      id: `b3_w${w}_d1`,
+      programId: "prog_block3_s9_s12",
+      programName: "Blocco 3 (Sett 9–12)",
+      week: w,
+      dayNumber: 1,
+      name: "Giorno 1 – Stacco Sumo / Schiena / Bicipiti",
+      description: `Blocco 3 • Settimana ${w} • Stacco Sumo (${sumoDesc}), Trazioni, Low Row, Lat Ramping, Bicipiti`,
+      updatedAt,
+      exercises: [
+        {
+          id: `b3_w${w}_d1_e1`,
+          name: "Stacco Sumo",
+          muscleGroup: "Schiena",
+          restSeconds: sumoRest,
+          notes: sumoNotes,
+          sets: sumoSets
+        },
+        {
+          id: `b3_w${w}_d1_e2`,
+          name: "Trazioni Corpo Libero",
+          muscleGroup: "Schiena",
+          restSeconds: 120,
+          notes: `Sett ${w}: 4×8. Rest 120". Fermo 1" in massima contrazione.`,
+          sets: makeSets(4, 0, 8, 'Fermo 1"')
+        },
+        {
+          id: `b3_w${w}_d1_e3`,
+          name: "Low Row",
+          muscleGroup: "Schiena",
+          restSeconds: 120,
+          notes: `Sett ${w}: 3×${lowRowReps} — ${String(lowRowKg).replace(".", ",")} kg. Rest 120". ISO 1" in massima contrazione.`,
+          sets: makeSets(3, lowRowKg, lowRowReps, 'ISO 1"')
+        },
+        {
+          id: `b3_w${w}_d1_e4`,
+          name: "Lat Machine – Ramping",
+          muscleGroup: "Schiena",
+          restSeconds: 120,
+          notes: `Sett ${w}: Ramp ${latRamp} @9 + 1×${latBack1} + 1×${latBack2}.\nRest 120". Incrementi di 5 kg nel ramping. Primo back-off −10% dal top set; secondo back-off ulteriore −10% dal primo.`,
+          sets: [
+            { weight: 75, reps: latRamp, tag: "Ramp +5kg" },
+            { weight: 80, reps: latRamp, tag: "Ramp +5kg" },
+            { weight: 85, reps: latRamp, tag: "Ramp +5kg" },
+            { weight: 90, reps: latRamp, tag: "Top @9" },
+            { weight: 80, reps: latBack1, tag: "BO -10%" },
+            { weight: 72.5, reps: latBack2, tag: "BO -10%" }
+          ]
+        },
+        {
+          id: `b3_w${w}_d1_e5`,
+          name: "Strict Curl Cheating",
+          muscleGroup: "Bicipiti",
+          restSeconds: 120,
+          notes: `Sett ${w}: 2×${scReps} — ${String(scKg).replace(".", ",")} kg/lato + 1×MAX — 10 kg/lato.\nRest 120". Obiettivo 20 ripetizioni nel back-off.`,
+          sets: [
+            { weight: scKg, reps: scReps, tag: "kg/lato" },
+            { weight: scKg, reps: scReps, tag: "kg/lato" },
+            { weight: 10, reps: 20, tag: "MAX (obj 20)" }
+          ]
+        },
+        {
+          id: `b3_w${w}_d1_e6`,
+          name: "Curl su Panca Inclinata",
+          muscleGroup: "Bicipiti",
+          restSeconds: 90,
+          notes: `Sett ${w}: 2×${incReps} — ${String(incKg).replace(".", ",")} kg.\nRest 90". RIR1 riferito alla prima serie.`,
+          sets: makeSets(2, incKg, incReps, "RIR 1")
+        }
+      ]
+    });
+  });
+
+  return routines;
+}
+
 const DEFAULT_ROUTINES = [
   ...buildBlock1Routines(),
-  ...buildBlock2Routines()
+  ...buildBlock2Routines(),
+  ...buildBlock3Routines()
 ];
 
 /**

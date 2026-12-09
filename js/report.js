@@ -41,8 +41,8 @@ const ReportManager = {
       }
     });
 
-    // Garantisce che Blocco 1 (Sett 1-4) e Blocco 2 (Sett 5-8) siano sempre selezionabili
-    [1, 2].forEach(b => {
+    // Garantisce che Blocco 1 (Sett 1-4), Blocco 2 (Sett 5-8) e Blocco 3 (Sett 9-12) siano sempre selezionabili
+    [1, 2, 3].forEach(b => {
       if (!blockMap.has(b)) {
         const startW = (b - 1) * 4 + 1;
         const endW = b * 4;

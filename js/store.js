@@ -66,17 +66,23 @@ const Store = {
       this.setHistory(generateDefaultHistory(), true);
       localStorage.setItem(STORAGE_KEYS.DATA_VERSION, DATA_SCHEMA_VERSION);
     } else if (currentVersion !== DATA_SCHEMA_VERSION) {
-      // Migrazione sicura: sostituisce vecchi demo preservando schede e sessioni dell'utente (es. allenamento di ieri!)
+      // Migrazione additiva e sicura: preserva TUTTE le schede/modifiche esistenti e aggiunge solo le nuove schede del blocco (es. Blocco 3)
+      const deletedRoutineSet = new Set(this.getDeletedRoutineIds());
       const existingRoutines = this.getRoutines().filter(r => !LEGACY_SAMPLE_ROUTINE_IDS.has(r.id));
-      const defaultRoutineIds = new Set(DEFAULT_ROUTINES.map(r => r.id));
-      const customRoutines = existingRoutines.filter(r => !defaultRoutineIds.has(r.id));
-      this.setRoutines([...DEFAULT_ROUTINES, ...customRoutines], true);
+      const existingRoutineIds = new Set(existingRoutines.map(r => r.id));
+      const newDefaultRoutines = DEFAULT_ROUTINES.filter(r => !existingRoutineIds.has(r.id) && !deletedRoutineSet.has(r.id));
+      this.setRoutines([...existingRoutines, ...newDefaultRoutines], true);
 
+      const deletedHistSet = new Set(this.getDeletedHistoryIds());
       const existingHistory = this.getHistory().filter(h => !LEGACY_SAMPLE_HISTORY_IDS.has(h.id));
-      const defaultHistory = generateDefaultHistory();
-      const defaultHistIds = new Set(defaultHistory.map(h => h.id));
-      const customHistory = existingHistory.filter(h => !defaultHistIds.has(h.id));
-      this.setHistory([...customHistory, ...defaultHistory], true);
+      const existingHistIds = new Set(existingHistory.map(h => h.id));
+      const missingDefaultHistory = generateDefaultHistory().filter(h => !existingHistIds.has(h.id) && !deletedHistSet.has(h.id));
+      this.setHistory([...existingHistory, ...missingDefaultHistory], true);
+
+      // Se arrivano nuove schede del Blocco 3, porta subito la vista su Blocco 3 → Sett 9
+      if (newDefaultRoutines.some(r => r.programId === "prog_block3_s9_s12")) {
+        this.setUiState({ programId: "prog_block3_s9_s12", week: 9 });
+      }
 
       localStorage.setItem(STORAGE_KEYS.DATA_VERSION, DATA_SCHEMA_VERSION);
     }
