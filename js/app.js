@@ -231,7 +231,7 @@ const App = {
       } else if (this.selectedProgramId === "prog_block2_s5_s8") {
         subtitleEl.textContent = "Blocco 2 • Intensificazione, Carichi & Log Reali";
       } else if (this.selectedProgramId === "prog_block3_s9_s12") {
-        subtitleEl.textContent = "Blocco 3 (Sett 9–12) • Giorno 1 attivo (Stacco Sumo / Schiena / Bicipiti)";
+        subtitleEl.textContent = "Blocco 3 (Sett 9–12) • Giorni 1–2 attivi (Stacco Sumo & Panca Piana)";
       } else {
         subtitleEl.textContent = "Tutte le settimane e schede personalizzate";
       }

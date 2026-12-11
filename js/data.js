@@ -6,7 +6,7 @@
  *  - Storico reale precaricato con tutte le sessioni e note registrate
  */
 
-const DATA_SCHEMA_VERSION = "2026-12-block3-d1-v1";
+const DATA_SCHEMA_VERSION = "2026-12-block3-d1-d2-v1";
 
 const DEFAULT_PROGRAMS = [
   {
@@ -27,7 +27,7 @@ const DEFAULT_PROGRAMS = [
     id: "prog_block3_s9_s12",
     name: "Blocco 3 (Sett 9–12)",
     shortName: "Sett 9–12 (Nuovo)",
-    subtitle: "Giorno 1 attivo • Peaking Stacco Sumo, Schiena & Bicipiti",
+    subtitle: "Giorni 1–2 attivi • Peaking Stacco Sumo, Panca Piana, Schiena & Push",
     weeks: [9, 10, 11, 12]
   }
 ];
@@ -1022,17 +1022,17 @@ function buildBlock2Routines() {
 }
 
 /**
- * BLOCCO 3 (Settimane 9–12) — Michele Boselli (Giorno 1: Stacco Sumo / Schiena / Bicipiti)
+ * BLOCCO 3 (Settimane 9–12) — Michele Boselli (Giorni 1–2: Pull/Stacco + Push/Panca)
  */
 function buildBlock3Routines() {
-  const updatedAt = "2026-12-09T18:00:00.000Z";
+  const updatedAt = "2026-12-11T15:00:00.000Z";
   const routines = [];
 
   const weeks = [9, 10, 11, 12];
   weeks.forEach(w => {
     const idx = w - 9; // 0..3
 
-    // 1. Stacco Sumo
+    // --- GIORNO 1 – STACCO SUMO / SCHIENA / BICIPITI ---
     let sumoSets, sumoNotes, sumoRest, sumoDesc;
     if (w === 9) {
       sumoSets = [
@@ -1042,7 +1042,7 @@ function buildBlock3Routines() {
       ];
       sumoRest = 180;
       sumoDesc = "1×3 150 kg + 2×4 135 kg";
-      sumoNotes = `Sett 9: 1×3 — 150 kg + 2×4 — 135 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione fatto bene.`;
+      sumoNotes = `Sett 9: 1×3 — 150 kg + 2×4 — 135 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione; ricostruire setup e incastro.`;
     } else if (w === 10) {
       sumoSets = [
         { weight: 160, reps: 2, tag: "Top Set" },
@@ -1051,7 +1051,7 @@ function buildBlock3Routines() {
       ];
       sumoRest = 180;
       sumoDesc = "1×2 160 kg + 2×3 145 kg";
-      sumoNotes = `Sett 10: 1×2 — 160 kg + 2×3 — 145 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione fatto bene.`;
+      sumoNotes = `Sett 10: 1×2 — 160 kg + 2×3 — 145 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione; ricostruire setup e incastro.`;
     } else if (w === 11) {
       sumoSets = [
         { weight: 170, reps: 1, tag: "Top Set" },
@@ -1059,7 +1059,7 @@ function buildBlock3Routines() {
       ];
       sumoRest = 180;
       sumoDesc = "1×1 170 kg + 1×2 152.5 kg";
-      sumoNotes = `Sett 11: 1×1 — 170 kg + 1×2 — 152,5 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione fatto bene.`;
+      sumoNotes = `Sett 11: 1×1 — 170 kg + 1×2 — 152,5 kg.\nRest 180". Pretensionamento lungo prima di ogni ripetizione; ricostruire setup e incastro.`;
     } else {
       sumoSets = [
         { weight: 60, reps: 5, tag: "Warmup" },
@@ -1072,10 +1072,10 @@ function buildBlock3Routines() {
       ];
       sumoRest = 240;
       sumoDesc = "TEST MASSIMALE (fino a 180/185 kg)";
-      sumoNotes = `Sett 12: TEST MASSIMALE — 60×5 → 100×3 → 130×2 → 150×1 → 165×1 → 175×1 → 180/185×1.\nRest 240–300" nelle alzate più pesanti. Ultimo tentativo subordinato alla prestazione precedente.\nPretensionamento lungo prima di ogni ripetizione fatto bene.`;
+      sumoNotes = `Sett 12: TEST MASSIMALE — 60×5 → 100×3 → 130×2 → 150×1 → 165×1 → 175×1 → 180/185×1.\nRest 240–300" nelle alzate più pesanti.\nPretensionamento lungo prima di ogni ripetizione; ricostruire setup e incastro.`;
     }
 
-    // 3. Low Row
+    // 3. Low Row (aggiornato a 2 serie)
     const lowRowReps = [8, 7, 6, 5][idx];
     const lowRowKg = [70, 72.5, 75, 77.5][idx];
 
@@ -1099,7 +1099,7 @@ function buildBlock3Routines() {
       week: w,
       dayNumber: 1,
       name: "Giorno 1 – Stacco Sumo / Schiena / Bicipiti",
-      description: `Blocco 3 • Settimana ${w} • Stacco Sumo (${sumoDesc}), Trazioni, Low Row, Lat Ramping, Bicipiti`,
+      description: `Blocco 3 • Settimana ${w} • Stacco Sumo (${sumoDesc}), Trazioni elastico nero, Low Row 2×, Lat Ramping, Bicipiti`,
       updatedAt,
       exercises: [
         {
@@ -1115,16 +1115,16 @@ function buildBlock3Routines() {
           name: "Trazioni Corpo Libero",
           muscleGroup: "Schiena",
           restSeconds: 120,
-          notes: `Sett ${w}: 4×8. Rest 120". Fermo 1" in massima contrazione.`,
-          sets: makeSets(4, 0, 8, 'Fermo 1"')
+          notes: `Sett ${w}: 4×8 con elastico nero. Rest 120". Fermo 1" in massima contrazione.`,
+          sets: makeSets(4, 0, 8, 'Elastico nero · Fermo 1"')
         },
         {
           id: `b3_w${w}_d1_e3`,
           name: "Low Row",
           muscleGroup: "Schiena",
           restSeconds: 120,
-          notes: `Sett ${w}: 3×${lowRowReps} — ${String(lowRowKg).replace(".", ",")} kg. Rest 120". ISO 1" in massima contrazione.`,
-          sets: makeSets(3, lowRowKg, lowRowReps, 'ISO 1"')
+          notes: `Sett ${w}: 2×${lowRowReps} — ${String(lowRowKg).replace(".", ",")} kg. Rest 120". ISO 1" in massima contrazione.`,
+          sets: makeSets(2, lowRowKg, lowRowReps, 'ISO 1"')
         },
         {
           id: `b3_w${w}_d1_e4`,
@@ -1160,6 +1160,73 @@ function buildBlock3Routines() {
           restSeconds: 90,
           notes: `Sett ${w}: 2×${incReps} — ${String(incKg).replace(".", ",")} kg.\nRest 90". RIR1 riferito alla prima serie.`,
           sets: makeSets(2, incKg, incReps, "RIR 1")
+        }
+      ]
+    });
+
+    // --- GIORNO 2 – PETTO / SPALLE / TRICIPITI ---
+    const bpReps = [3, 3, 2, 2][idx];
+    const bpKg = [105, 107.5, 110, 112.5][idx];
+    const incDbSets = [4, 3, 2, 1][idx];
+    const incDbReps = [4, 5, 6, 7][idx];
+    const prestiReps = [10, 9, 8, 7][idx];
+    const prestiKg = [17.5, 20, 22.5, 25][idx];
+    const fpSets = [1, 2, 3, 4][idx];
+
+    routines.push({
+      id: `b3_w${w}_d2`,
+      programId: "prog_block3_s9_s12",
+      programName: "Blocco 3 (Sett 9–12)",
+      week: w,
+      dayNumber: 2,
+      name: "Giorno 2 – Petto / Spalle / Tricipiti",
+      description: `Blocco 3 • Settimana ${w} • Panca Fermo 1" (3×${bpReps} ${String(bpKg).replace(".", ",")} kg), Manubri 30°, Panatta Doppio Stripping, Presti, French Press`,
+      updatedAt,
+      exercises: [
+        {
+          id: `b3_w${w}_d2_e1`,
+          name: 'Panca Piana – Fermo 1"',
+          muscleGroup: "Petto",
+          restSeconds: 180,
+          notes: `Sett ${w}: 3×${bpReps} — ${String(bpKg).replace(".", ",")} kg.\nRest 180". Fermo 1" al petto.`,
+          sets: makeSets(3, bpKg, bpReps, 'Fermo 1"')
+        },
+        {
+          id: `b3_w${w}_d2_e2`,
+          name: "Distensioni Manubri – Panca Inclinata 30°",
+          muscleGroup: "Petto",
+          restSeconds: 150,
+          notes: `Sett ${w}: ${incDbSets}×${incDbReps} — 35 kg.\nRest 150".`,
+          sets: makeSets(incDbSets, 35, incDbReps)
+        },
+        {
+          id: `b3_w${w}_d2_e3`,
+          name: "Chest Press Panatta Convergente",
+          muscleGroup: "Petto",
+          restSeconds: 150,
+          notes: `Sett ${w}: 2×MAX — 70 kg/lato.\nRest 150". Seconda serie in doppio stripping: 70 kg/lato × MAX, togli 25 kg/lato (45 kg) × MAX, togli altri 15 kg/lato (30 kg) × MAX. Nessun recupero nello stripping.`,
+          sets: [
+            { weight: 70, reps: 10, tag: "MAX kg/lato" },
+            { weight: 70, reps: 8, tag: "Strip 1 (70)" },
+            { weight: 45, reps: 8, tag: "Strip 2 (-25)" },
+            { weight: 30, reps: 8, tag: "Strip 3 (-15)" }
+          ]
+        },
+        {
+          id: `b3_w${w}_d2_e4`,
+          name: "Alzate Laterali Pesanti alla Presti",
+          muscleGroup: "Spalle",
+          restSeconds: 90,
+          notes: `Sett ${w}: 3×${prestiReps} — ${String(prestiKg).replace(".", ",")} kg.\nRest 90". RIR1 sulla prima serie.`,
+          sets: makeSets(3, prestiKg, prestiReps, "RIR 1")
+        },
+        {
+          id: `b3_w${w}_d2_e5`,
+          name: "French Press EZ",
+          muscleGroup: "Tricipiti",
+          restSeconds: 120,
+          notes: `Sett ${w}: ${fpSets}×5 — 20 kg/lato.\nRest 120". Carico fisso; aggiungere una serie ogni settimana. Nessun ramping o back-off.\n⚠ Incrementi e serie a MAX soltanto in assenza di dolore; interrompere se ricompare.`,
+          sets: makeSets(fpSets, 20, 5, "kg/lato")
         }
       ]
     });
