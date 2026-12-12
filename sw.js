@@ -4,19 +4,19 @@
  * lasciando passare direttamente gli stream Firebase Firestore senza interferenze.
  */
 
-const CACHE_NAME = "hevy-gym-v20";
+const CACHE_NAME = "hevy-gym-v21";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
-  "./css/style.css?v=20",
-  "./js/data.js?v=20",
-  "./js/anatomy.js?v=20",
-  "./js/store.js?v=20",
-  "./js/cloud.js?v=20",
-  "./js/timer.js?v=20",
-  "./js/charts.js?v=20",
-  "./js/report.js?v=20",
-  "./js/app.js?v=20",
+  "./css/style.css?v=21",
+  "./js/data.js?v=21",
+  "./js/anatomy.js?v=21",
+  "./js/store.js?v=21",
+  "./js/cloud.js?v=21",
+  "./js/timer.js?v=21",
+  "./js/charts.js?v=21",
+  "./js/report.js?v=21",
+  "./js/app.js?v=21",
   "./manifest.json",
   "./icons/favicon.svg",
   "./icons/icon-192.png",
