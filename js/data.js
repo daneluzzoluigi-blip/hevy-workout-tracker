@@ -6,7 +6,7 @@
  *  - Storico reale precaricato con tutte le sessioni e note registrate
  */
 
-const DATA_SCHEMA_VERSION = "2026-12-block3-d1-d2-v1";
+const DATA_SCHEMA_VERSION = "2026-12-block3-d1-d3-v1";
 
 const DEFAULT_PROGRAMS = [
   {
@@ -27,7 +27,7 @@ const DEFAULT_PROGRAMS = [
     id: "prog_block3_s9_s12",
     name: "Blocco 3 (Sett 9–12)",
     shortName: "Sett 9–12 (Nuovo)",
-    subtitle: "Giorni 1–2 attivi • Peaking Stacco Sumo, Panca Piana, Schiena & Push",
+    subtitle: "Giorni 1–3 attivi • Stacco Sumo, Panca Piana & Squat Low Bar",
     weeks: [9, 10, 11, 12]
   }
 ];
@@ -94,6 +94,7 @@ const DEFAULT_EXERCISES = [
   { id: "hack-squat", name: "Hack Squat", nameIt: "Hack Squat", nameEn: "Hack Squat Machine", category: "Gambe", muscleGroup: "Gambe", defaultRest: 120 },
   { id: "leg-press-orizzontale", name: "Leg Press Orizzontale – Pacco Pesi", nameIt: "Leg Press Orizzontale", nameEn: "Horizontal Leg Press", category: "Gambe", muscleGroup: "Gambe", defaultRest: 180 },
   { id: "leg-press", name: "Leg Press 45° (45° Leg Press Machine)", nameIt: "Leg Press 45°", nameEn: "45° Leg Press", category: "Gambe", muscleGroup: "Gambe", defaultRest: 90 },
+  { id: "leg-extension-mono", name: "Leg Extension Monopodalica", nameIt: "Leg Extension Monopodalica", nameEn: "Single-Leg Extension", category: "Gambe", muscleGroup: "Gambe", defaultRest: 60 },
   { id: "leg-extension", name: "Leg Extension – Muscle Round Stevenson", nameIt: "Leg Extension Muscle Round", nameEn: "Leg Extension (Muscle Round)", category: "Gambe", muscleGroup: "Gambe", defaultRest: 15 },
   { id: "leg-curl-seduto", name: "Leg Curl Seduto", nameIt: "Leg Curl Seduto", nameEn: "Seated Leg Curl", category: "Gambe", muscleGroup: "Gambe", defaultRest: 75 },
   { id: "leg-curl", name: "Leg Curl Sdraiato (Lying Leg Curl)", nameIt: "Leg Curl Sdraiato", nameEn: "Lying Leg Curl", category: "Gambe", muscleGroup: "Gambe", defaultRest: 60 },
@@ -124,6 +125,7 @@ const DEFAULT_EXERCISES = [
   { id: "dip", name: "Dip alle Parallele per Tricipiti (Triceps Dips)", nameIt: "Dip alle Parallele Tricipiti", nameEn: "Tricep Dips", category: "Tricipiti", muscleGroup: "Tricipiti", defaultRest: 90 },
 
   // --- ADDOME & CORE / ABS ---
+  { id: "crunch-lat-vulken", name: "Crunch alla Lat con Vulken", nameIt: "Crunch alla Lat con Vulken", nameEn: "Lat Pulldown Cable Crunch (Vulken)", category: "Core", muscleGroup: "Addome", defaultRest: 60 },
   { id: "addome-crunch", name: "Addome – Crunch Lat con Vulken / Panca", nameIt: "Addome Crunch (Vulken / Panca)", nameEn: "Cable / Weighted Crunch", category: "Core", muscleGroup: "Addome", defaultRest: 60 },
   { id: "crunch", name: "Crunch a Terra (Floor Crunch)", nameIt: "Crunch a Terra", nameEn: "Floor Crunch", category: "Core", muscleGroup: "Addome", defaultRest: 45 },
   { id: "plank", name: "Plank Addominale (Standard Plank)", nameIt: "Plank Addominale", nameEn: "Front Plank", category: "Core", muscleGroup: "Addome", defaultRest: 60 },
@@ -1022,10 +1024,10 @@ function buildBlock2Routines() {
 }
 
 /**
- * BLOCCO 3 (Settimane 9–12) — Michele Boselli (Giorni 1–2: Pull/Stacco + Push/Panca)
+ * BLOCCO 3 (Settimane 9–12) — Michele Boselli (Giorni 1–3: Pull/Stacco + Push/Panca + Lower/Squat)
  */
 function buildBlock3Routines() {
-  const updatedAt = "2026-12-11T15:00:00.000Z";
+  const updatedAt = "2026-12-11T23:15:00.000Z";
   const routines = [];
 
   const weeks = [9, 10, 11, 12];
@@ -1217,7 +1219,7 @@ function buildBlock3Routines() {
           name: "Alzate Laterali Pesanti alla Presti",
           muscleGroup: "Spalle",
           restSeconds: 90,
-          notes: `Sett ${w}: 3×${prestiReps} — ${String(prestiKg).replace(".", ",")} kg.\nRest 90". RIR1 sulla prima serie.`,
+          notes: `Sett ${w}: 3×${prestiReps} — ${String(prestiKg).replace(".", ",")} kg.\nRest 90". RIR1 sulla prima serie. Serie tradizionali, senza Myo-Reps.`,
           sets: makeSets(3, prestiKg, prestiReps, "RIR 1")
         },
         {
@@ -1227,6 +1229,123 @@ function buildBlock3Routines() {
           restSeconds: 120,
           notes: `Sett ${w}: ${fpSets}×5 — 20 kg/lato.\nRest 120". Carico fisso; aggiungere una serie ogni settimana. Nessun ramping o back-off.\n⚠ Incrementi e serie a MAX soltanto in assenza di dolore; interrompere se ricompare.`,
           sets: makeSets(fpSets, 20, 5, "kg/lato")
+        }
+      ]
+    });
+
+    // --- GIORNO 3 – LOWER ---
+    let sqSets, sqNotes, sqDesc;
+    if (w === 9) {
+      sqSets = makeSets(3, 107.5, 4);
+      sqDesc = "3×4 107,5 kg";
+      sqNotes = `Sett 9: 3×4 — 107,5 kg.\nRest 180". Utilizzare SEMPRE i PIN di sicurezza.`;
+    } else if (w === 10) {
+      sqSets = makeSets(3, 112.5, 3);
+      sqDesc = "3×3 112,5 kg";
+      sqNotes = `Sett 10: 3×3 — 112,5 kg.\nRest 180". Utilizzare SEMPRE i PIN di sicurezza.`;
+    } else if (w === 11) {
+      sqSets = makeSets(2, 117.5, 2);
+      sqDesc = "2×2 117,5 kg";
+      sqNotes = `Sett 11: 2×2 — 117,5 kg.\nRest 180". Utilizzare SEMPRE i PIN di sicurezza.`;
+    } else {
+      sqSets = [
+        { weight: 60, reps: 5, tag: "Warmup" },
+        { weight: 80, reps: 3, tag: "Warmup" },
+        { weight: 100, reps: 2, tag: "Avvicin." },
+        { weight: 110, reps: 1, tag: "MAV1" },
+        { weight: 120, reps: 1, tag: "MAV1 Veloce" }
+      ];
+      sqDesc = "MAV1 (facile, veloce e sicuro)";
+      sqNotes = `Sett 12: MAV1 — FACILE, VELOCE E SICURO.\nRest 180". Utilizzare SEMPRE i PIN di sicurezza. MAV1 senza grind, non è un test massimale.`;
+    }
+
+    const hsReps = [8, 7, 6, 5][idx];
+    const hsKg = [35, 37.5, 40, 42.5][idx];
+
+    const calfKg = [40, 45, 50, 55][idx];
+    const calfRepsArr = [
+      [10, 9, 8],
+      [9, 8, 7],
+      [8, 7, 6],
+      [7, 6, 5]
+    ][idx];
+
+    routines.push({
+      id: `b3_w${w}_d3`,
+      programId: "prog_block3_s9_s12",
+      programName: "Blocco 3 (Sett 9–12)",
+      week: w,
+      dayNumber: 3,
+      name: "Giorno 3 – Lower / Squat",
+      description: `Blocco 3 • Settimana ${w} • Squat Low Bar (${sqDesc}), Hack Squat, Leg Curl Ramping, Leg Press 5"-2"-2", Leg Ext Mono, Calf, Crunch`,
+      updatedAt,
+      exercises: [
+        {
+          id: `b3_w${w}_d3_e1`,
+          name: "Squat Low Bar",
+          muscleGroup: "Gambe",
+          restSeconds: 180,
+          notes: sqNotes,
+          sets: sqSets
+        },
+        {
+          id: `b3_w${w}_d3_e2`,
+          name: "Hack Squat",
+          muscleGroup: "Gambe",
+          restSeconds: 180,
+          notes: `Sett ${w}: 2×${hsReps} — ${String(hsKg).replace(".", ",")} kg/lato.\nRest 180". Incrementare solo in assenza di dolore.`,
+          sets: makeSets(2, hsKg, hsReps, "kg/lato")
+        },
+        {
+          id: `b3_w${w}_d3_e3`,
+          name: "Leg Curl Seduto",
+          muscleGroup: "Gambe",
+          restSeconds: 120,
+          notes: `Sett ${w}: Ramp 6 @9 + 1×9 + 1×12 + 1×15.\nRest 120". Primo back-off: −10 kg dal top set; secondo: ulteriori −10 kg; terzo: ulteriori −10 kg.`,
+          sets: [
+            { weight: 45, reps: 6, tag: "Ramp 6" },
+            { weight: 50, reps: 6, tag: "Ramp 6" },
+            { weight: 55, reps: 6, tag: "Top @9" },
+            { weight: 45, reps: 9, tag: "BO -10kg" },
+            { weight: 35, reps: 12, tag: "BO -20kg" },
+            { weight: 25, reps: 15, tag: "BO -30kg" }
+          ]
+        },
+        {
+          id: `b3_w${w}_d3_e4`,
+          name: "Leg Press Orizzontale – Pacco Pesi",
+          muscleGroup: "Gambe",
+          restSeconds: 180,
+          notes: `Sett ${w}: 2×5.\nRest 180". 5" eccentrica, 2" fermo in buca, 2" fermo subito dopo la buca, chiusura veloce. CONTARE BENE I SECONDI. Eseguire in assenza di dolore.`,
+          sets: makeSets(2, 80, 5, '5"-2"-2"')
+        },
+        {
+          id: `b3_w${w}_d3_e5`,
+          name: "Leg Extension Monopodalica",
+          muscleGroup: "Gambe",
+          restSeconds: 60,
+          notes: `Sett ${w}: 2×10 per gamba.\nSqueeze 1" NETTO in massima contrazione. Prima una gamba, poi l'altra, per due giri. Rest 60" dopo entrambe. Aumentare il carico quando chiude tutte le rep rispettando lo squeeze.`,
+          sets: makeSets(2, 20, 10, 'x gamba · Sq 1"')
+        },
+        {
+          id: `b3_w${w}_d3_e6`,
+          name: "Calf Raise",
+          muscleGroup: "Gambe",
+          restSeconds: 90,
+          notes: `Sett ${w}: ${calfRepsArr.join("/")} — ${calfKg} kg (3 serie).\nRest 90". ISO 2" in massimo allungamento e ISO 1" in massima contrazione. Rispettare ROM e fermi.`,
+          sets: [
+            { weight: calfKg, reps: calfRepsArr[0], tag: 'ISO 2"+1"' },
+            { weight: calfKg, reps: calfRepsArr[1], tag: 'ISO 2"+1"' },
+            { weight: calfKg, reps: calfRepsArr[2], tag: 'ISO 2"+1"' }
+          ]
+        },
+        {
+          id: `b3_w${w}_d3_e7`,
+          name: "Crunch alla Lat con Vulken",
+          muscleGroup: "Addome",
+          restSeconds: 60,
+          notes: `Sett ${w}: 3×10.\nRest 60". ISO 1" in massima contrazione. Incrementare il carico quando chiude tutte e tre le serie.`,
+          sets: makeSets(3, 25, 10, 'ISO 1"')
         }
       ]
     });
